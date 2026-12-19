@@ -1,5 +1,7 @@
 # V Swarm — opt-in sparse Zarr local integrity and bounded repair (V4)
 
+**Start here:** [Download the complete, reviewed evidence archive](./V_Swarm_Mission_045_Public_Evidence_Draft.zip). Extract it into a new directory; the source, benchmark, validation, patch and reproduction paths below refer to that extracted tree. The archive includes its original README and SHA256SUMS.txt; run `sha256sum -c SHA256SUMS.txt` from the extracted directory. The published ZIP SHA-256 is `2427aa5fd118a101287339257936d7b289723827631cda8e1ae0379f342b257b`.
+
 A proposed extension to the Vesuvius Challenge villa ink-data preparation downloader, `download_required_zarr_chunks.py`. It protects completed **local** sparse-copy chunks against deliberate stored-object damage in the tested fault cases, and can selectively rebuild them from matching source values. It is not an ink detector, a full-scroll unwrapping result, or an upstream-approved release.
 
 ## How it works
