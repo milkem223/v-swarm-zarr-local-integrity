@@ -1,6 +1,6 @@
 # V Swarm — opt-in sparse Zarr local integrity and bounded repair (V4)
 
-**Start here:** [Download the complete, reviewed evidence archive](./V_Swarm_Mission_045_Public_Evidence_Draft.zip). Extract it into a new directory; the source, benchmark, validation, patch and reproduction paths below refer to that extracted tree. The archive includes its original README and SHA256SUMS.txt; run `sha256sum -c SHA256SUMS.txt` from the extracted directory. The published ZIP SHA-256 is `2427aa5fd118a101287339257936d7b289723827631cda8e1ae0379f342b257b`.
+**Start here:** [Download the complete, reviewed evidence archive](./V_Swarm_Mission_045_Public_Evidence_Draft.zip). Extract it into a new directory; the source, benchmark, validation, patch and reproduction paths below refer to that extracted tree. The archive includes its original README and SHA256SUMS.txt; run `sha256sum -c SHA256SUMS.txt` from the extracted directory, not the GitHub repository checkout. The repository's [SHA256SUMS.txt](SHA256SUMS.txt) lists files inside the archive, not the top-level repository files. The published ZIP SHA-256 is `2427aa5fd118a101287339257936d7b289723827631cda8e1ae0379f342b257b`.
 
 A proposed extension to the Vesuvius Challenge villa ink-data preparation downloader, `download_required_zarr_chunks.py`. It protects completed **local** sparse-copy chunks against deliberate stored-object damage in the tested fault cases, and can selectively rebuild them from matching source values. It is not an ink detector, a full-scroll unwrapping result, or an upstream-approved release.
 
@@ -29,13 +29,13 @@ Native CPU tests at exact upstream commit `728f25be9a086c530cfaed82836b3da0036dc
 
 In the TIFF workload, initial/resume timings cover all eight crops (100,291,408 decoded bytes); the fault, repair and baseline recopy timings cover **only the first 27,000,000 decoded-byte crop**. Single repair including strict verification versus forced full recopy of that known-damaged crop was 3.49× as fast in this one bounded benchmark (0.168 s vs 0.586 s). Baseline cannot itself detect this damage. V4's initial overhead was 7.4% on the eight crops; already-intact verified resume cost ~0.473 s versus ~0.008 s unverified. There is no universal speedup. Triple repair is compared against the baseline's **single-deletion** full recopy (not matched triple faults); the raw 128³ triple repair was slower than recopy. Raw timings are small and noisy, and the two raw sizes reuse the same ROI.
 
-Local warm-source CPU runner: Ubuntu 24.04, Xeon Platinum 8573C, two logical CPUs, one benchmark worker, Python 3.14.11, Zarr 3.2.1, NumPy 2.5.5, tifffile 2026.12.12, imagecodecs 2026.11.11. Fault injection and independent equality oracle are outside recorded timing windows. See [recorded result JSONs](results/), [benchmark code and data manifests](benchmarks/), [M042 counts](results/m042_verified_native_counts.md), [M043 source excerpts](results/verified_log_excerpt.txt), [M044 transcribed excerpt](results/m044_verified_native_log_excerpt.txt). Native results were produced on private CI, not by a maintainer. The M042/M044 files are transcriptions, not full independently downloadable raw logs. M043 JSONs were extracted from the earlier job log; the stored summaries were recomputed from them.
+Local warm-source CPU runner: Ubuntu 24.04, Xeon Platinum 8573C, two logical CPUs, one benchmark worker, Python 3.14.11, Zarr 3.2.1, NumPy 2.5.5, tifffile 2026.12.12, imagecodecs 2026.11.11. Fault injection and independent equality oracle are outside recorded timing windows. Inside the extracted archive, see the recorded result JSONs in `results/`, benchmark code and data manifests in `benchmarks/`, M042 counts in `results/m042_verified_native_counts.md`, M043 source excerpts in `results/verified_log_excerpt.txt`, and M044 transcribed excerpt in `results/m044_verified_native_log_excerpt.txt`. Native results were produced on private CI, not by a maintainer. The M042/M044 files are transcriptions, not full independently downloadable raw logs. M043 JSONs were extracted from the earlier job log; the stored summaries were recomputed from them.
 
 ## Usage example — illustrative, not separately executed
 
-Use a supported upstream native CPU environment (Python 3.14 only; exact dependency and build recipe in [reproduction/](reproduction/)). Work in a disposable checkout, with a small, valid existing tifxyz dataset and matching local source volume. The example paths below are placeholders to replace with your real paths. This full CLI example was statically checked against the argument parser but has not been run as written. The native tests exercise the actual downloader.
+Use a supported upstream native CPU environment (Python 3.14 only; exact dependency and build recipe in the extracted archive's `reproduction/` directory). Work in a disposable checkout, with a small, valid existing tifxyz dataset and matching local source volume. The example paths below are placeholders to replace with your real paths. This full CLI example was statically checked against the argument parser but has not been run as written. The native tests exercise the actual downloader.
 
-From the evidence repository root, set a path to a pinned **disposable** villa checkout and apply the patch after checking hashes:
+From the extracted evidence archive directory (the directory containing `patches/` and `source/`, not the GitHub repository checkout), set a path to a pinned **disposable** villa checkout and apply the patch after checking hashes:
 
 ```bash
 EVIDENCE="$PWD"
@@ -80,7 +80,7 @@ Review per-coordinate diagnostics before considering an explicitly larger limit.
 
 ## Reproduction
 
-See [reproduction/README.md](reproduction/README.md) for check-only and optional manual gates, setup references and the exact historical M043 workflow recorded as inert text (not an enabled workflow). Verify `sha256sum -c SHA256SUMS.txt`. No CT scans, model weights, credentials or private reviewer commentary are distributed. No automatic test jobs are configured.
+Inside the extracted archive, see `reproduction/README.md` for check-only and optional manual gates, setup references and the exact historical M043 workflow recorded as inert text (not an enabled workflow). From the extracted archive directory, verify `sha256sum -c SHA256SUMS.txt`. No CT scans, model weights, credentials or private reviewer commentary are distributed. No automatic test jobs are configured.
 
 ## Limits
 
